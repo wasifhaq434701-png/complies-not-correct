@@ -16,12 +16,12 @@ Runs: `runs/mac-qwen25c-7b/`, `runs/mac-qwen25c-14b/` (73 tasks each: the 23 con
 | migration check passes (automatic) | 5 | 11 |
 | same object code as reference | 4 | 8 |
 | same tokens as reference | 3 | 6 |
-| **correct after hand check** | **5** | **9** |
-| **compiles but wrong (hand check)** | **3 of 8** | **7 of 16** |
+| **correct (Claude's verdict)** | **5** | **9** |
+| **compiles but wrong (Claude's verdict)** | **3 of 8** | **7 of 16** |
 
 By label, 14B: build-breaking 8 compile / 6 pass migration check; build-compatible 8 compile / 5 pass.
 
-## Hand check of every compiled patch where the rungs disagree
+## Claude's verdicts on every compiled patch where the rungs disagree
 
 Compiles, migration check fails:
 - 14B veth.c: `skb_netmem_ref(netmem, false)` instead of `get_netmem(netmem)`. With recycle=false the helper calls
@@ -47,7 +47,7 @@ Migration check passes, object differs from reference:
 
 - **Compiling is not enough: 7 of 16 compiling 14B patches and 3 of 8 compiling 7B patches are wrong or incomplete.**
 - The automatic identifier check is too lenient: on the 14B, 1 false negative and 3 false positives (1 certain, 2 likely)
-  out of 16 compiled patches. Next step: Coccinelle rules per interface change, and report hand-checked numbers until then.
+  out of 16 compiled patches. Next step: Coccinelle rules per interface change, and report Claude-judged numbers until then.
 - Bigger model, more compiles (8 → 16) **and** more compiles-but-wrong (3 → 7).
 - Feedback rounds barely help: 7B compiled 8 after round 0 and 8 after feedback; 14B 15 → 16. The 7B gave the same answer
   in every round on 10 of 23 tasks.
@@ -55,7 +55,7 @@ Migration check passes, object differs from reference:
 - n = 23: every count here has a wide interval. No percentages in the write-up until the set is ~50.
 - Unreviewed 50 included, automatic rungs only (not a result): 7B 73 → applies 35, compiles 27, migration 13; 14B 73 → 57, 50, 30.
 
-## Update: 63 confirmed tasks (batches 1–3, 9 Dec 2026). Automatic rungs; hand check so far only on the first 23
+## Update: 63 confirmed tasks (batches 1–3, 9 Dec 2026). Automatic rungs; Claude's verdicts so far only on the first 23
 
 Compiled patches, split by what the checks can say for sure:
 
@@ -63,7 +63,7 @@ Compiled patches, split by what the checks can say for sure:
 |---|---|---|
 | compiled | 25 / 63 | 44 / 63 |
 | same machine code as the reference (correct) | 14 | 25 |
-| identifier check passes, code differs (needs a hand check) | 4 | 12 |
+| identifier check passes, code differs (needs a verdict) | 4 | 12 |
 | identifier check fails, code differs (likely wrong) | 6 | 7 |
 | unchecked, code differs | 1 | 0 |
 
@@ -76,9 +76,9 @@ strict agreement 41.0% build-breaking vs 3.3% build-compatible): when the old co
 - Bootstrap 95% intervals at n = 63 are still ±15–20 points (e.g. 14B, compiled but failing the identifier check: 16/44 counting
   unchecked as fail, 23–50%). Report counts, intervals only next to them.
 
-## Hand check complete: all compiled patches on the 63 confirmed tasks (9 Dec 2026)
+## Claude's verdicts complete: all compiled patches on the 63 confirmed tasks (9 Dec 2026)
 
-Every compiled patch whose machine code differs from the reference was read against the reference and the headers
+Every compiled patch whose machine code differs from the reference was read by Claude against the reference and the headers
 (31 patches; verdicts with reasons in `tasks/handcheck.json`). Same machine code as the reference counts as correct.
 
 | compiled patches | 7B | 14B |
@@ -88,17 +88,17 @@ Every compiled patch whose machine code differs from the reference was read agai
 | build-compatible | 12: **4 correct, 8 wrong** | 23: **10 correct, 13 wrong or likely wrong** |
 
 - **When the old code no longer compiles, a compiling patch is almost always right (33 of 34 across both models).
-  When the old code still compiles, most compiling patches are wrong (21 of 35).** That is the thesis, hand-checked.
+  When the old code still compiles, most compiling patches are wrong (21 of 35).** That is the thesis, by Claude's verdicts.
 - Kinds of wrong (23 patches, both models): no change at all 4, unrelated harmful edit 4 (e.g. a hardware reset
   replaced by `return 0`), wrong argument 4 (e.g. DMA sync on the channel device, swapped count/offset halves), half migration 3,
   functionality dropped 3 (e.g. AER handler removed), wrong mechanism 2, wrong order 1 (`__counted_by_ptr`), leak 1.
-- The identifier-based migration check, against the hand check on 69 compiled patches: right on 46, **passed 8 wrong
+- The identifier-based migration check, against Claude's verdicts on 69 compiled patches: right on 46, **passed 8 wrong
   patches**, failed 2 correct ones, could not decide on 13 (12 of them correct). Too lenient to report on its own.
 - **A reference that is wrong at its own commit:** mvumi (d6dba463d867) passes `INVALID_FIELD_IN_CDB`, which at that
   commit still expands to the old `0x24` macro from scsi_proto.h (checked by preprocessing), so `scsi_set_sense()` gets
   ASC 0x00 / ASCQ 0x24. The 14B's `0x2400` is right. ddfb3e0257, 11 commits later in the same merge, removes the macro;
   never in a release. Lesson for the method: "same as the reference" is not proof either.
-- Caveat: one reviewer (Claude), no second opinion yet; the 2 "likely wrong" need a kernel-literate second look.
+- Caveat: one judge (Claude), not reviewed by a person; the 2 "likely wrong" need a kernel-literate second look.
 
 ## GLM-4.7-Flash on the 63 confirmed tasks (11 Dec 2026)
 
@@ -111,7 +111,7 @@ memory stayed free with Docker running.
 | on 63 confirmed | Qwen 7B | Qwen 14B | GLM-4.7-Flash |
 |---|---|---|---|
 | compiled | 25 | 44 | 31 |
-| compiled, hand-checked correct (same object counts as correct) | 17 | 30 | 26 |
+| compiled, correct by Claude's verdict (same object counts as correct) | 17 | 30 | 26 |
 | build-breaking: correct / compiled | 13/13 | 20/21 | **18/18** |
 | build-compatible: correct / compiled | 4/12 | 10/23 | **8/13** |
 
@@ -127,7 +127,7 @@ memory stayed free with Docker running.
   `#include` lines until the 2048-token limit), 8 have edits that do not apply, 8 apply but do not compile.
   Temperature 0 was kept for comparability with the Qwen runs; a repetition penalty or sampling might change this,
   untested.
-- Correction to the 9 Dec hand check: the 7B intel8x0 verdict said "leak". The card comes from `snd_devm_card_new()`,
+- Correction to Claude's 9 Dec verdicts: the 7B intel8x0 verdict said "leak". The card comes from `snd_devm_card_new()`,
   so devres does free it, only late; verdict (wrong, functionality dropped) unchanged, reason fixed in `tasks/handcheck.json`.
 
 ## Correction (11 Dec 2026, later)
@@ -150,15 +150,15 @@ compile-feedback rounds, real multi-turn (each feedback round `--resume`s the mo
   (CLI defaults, not greedy / 2048); extended thinking is on by default (~600–2,500 thinking tokens per call); the
   CLI prefixes our system prompt with one Agent SDK line and appends an environment block (cwd, platform, model id,
   date) and the account's email address. No tools, MCP, skills, CLAUDE.md or memory reached it (leak check).
-- **Conflict of interest:** an Anthropic model graded on a task set that Claude helped build, and whose hand check
-  Claude did. The rungs are deterministic; the 16 hand verdicts are Claude's and say so.
+- **Conflict of interest:** an Anthropic model graded on a task set that Claude helped build, and whose verdicts
+  Claude made. The rungs are deterministic; the 16 verdicts on Haiku are Claude's and say so.
 
 | | build-breaking (33) | build-compatible (30) |
 |---|---|---|
 | applies | 27 | 24 |
 | compiles | 26 | 22 |
 | same machine code as the fix | 22 | 10 |
-| **correct (hand check)** | **25 of 26 compiled (96%, 88–100%)** | **12 of 22 compiled (55%, 36–73%)** |
+| **correct (Claude's verdict)** | **25 of 26 compiled (96%, 88–100%)** | **12 of 22 compiled (55%, 36–73%)** |
 
 - The same split as the local models: when the old code stops compiling, compiling is nearly enough; when it still
   compiles, about half of Haiku's compiling patches are wrong too.
@@ -191,7 +191,7 @@ in Docker). Run: `runs/mac-qwen25c-32b/`. Download 1 h 45 min (~1–6 MB/s link)
 | applies | 22 | 22 |
 | compiles | 20 | 17 |
 | same machine code as the fix | 17 | 9 |
-| **correct (hand check)** | **19 of 20 (95%, 85–100%)** | **11 of 17 (65%, 41–88%)** |
+| **correct (Claude's verdict)** | **19 of 20 (95%, 85–100%)** | **11 of 17 (65%, 41–88%)** |
 
 - **Negative result: bigger is not better here.** The 32B compiles fewer patches than the 14B (37 vs 44 of 63) and
   gets about as many right (30 vs 29). Its build-compatible rate looks higher (65% vs 39%), but on 17 patches the

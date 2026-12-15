@@ -4,7 +4,12 @@ When a Linux kernel interface changes, every driver that uses it must be updated
 the result compiles, is it right? This repository measures that on 63 real driver updates, and tests which automatic
 checks can tell a right patch from a wrong one.
 
-**Website:** <https://compiles-not-correct.pages.dev>
+**Website:** <https://compiles-not-correct.pages.dev> · **Code:** <https://github.com/wasifhaq434701-png/complies-not-correct>
+
+> **Who judged the patches.** The six automatic checks use no model. The correct/wrong labels they are compared against were judged by Claude
+> (Anthropic's model), reading each patch against the developer's fix and the kernel headers, with a reason stored for
+> each in [`tasks/handcheck.json`](tasks/handcheck.json). I confirmed the 63 tasks myself
+> ([`tasks/decisions.json`](tasks/decisions.json)) but did not review the verdicts.
 
 ## Result
 
@@ -22,8 +27,8 @@ It depends on the kind of interface change:
 | GLM-4.7-Flash | 18 of 18 | 8 of 13 |
 | Claude Haiku 4.5 (frontier comparison, not pooled) | 25 of 26 | 12 of 22 |
 
-"Correct" means the patch compiles to the same machine code as the developer's fix, or was judged correct when read
-against that fix. Intervals are 95% bootstrap intervals over tasks. All tables: [`results/tables.md`](results/tables.md).
+"Correct" means the patch compiles to the same machine code as the developer's fix, or Claude judged it correct when
+reading it against that fix. Intervals are 95% bootstrap intervals over tasks. All tables: [`results/tables.md`](results/tables.md).
 
 ## Which checks catch the wrong patches
 
@@ -34,6 +39,10 @@ Counts are compiled patches from the 4 local models.
 | Compiles | all 137 | 0 | 35 | 102 | 0 |
 | One Coccinelle rule per interface change | 65 build-compatible | 30 | 3 | 30 | 2 |
 | Same machine code as the developer's fix | all 137 | 35 | 0 | 85 | 17 |
+
+"Wrong" and "right" here are Claude's verdicts. Claude also wrote the Coccinelle rules, after it had read the model
+patches, so the rules are not blind to them. They were frozen before this comparison, and each rule was checked to
+flag the old driver code and pass the developer's fix.
 
 - **Booting in QEMU with KASAN** caught 2 of the 7 wrong patches whose devices QEMU can emulate. The other 5 boot
   normally: their bugs are on error paths, or they leave the old behaviour in place.

@@ -130,13 +130,13 @@ Run: `runs/kaggle-smoke5-qwen25c-7b-awq/` (model sha 8e8ed243bbe6f9a5aff549a0924
   Getting there found 4 rule bugs: `&` / `|` at column 0 is SmPL syntax (conjunction/disjunction), so expressions
   starting with `&` must be indented; regex identifier constraints did not match in this build; an unescaped quote
   in a Python message; and a type-agnostic "missing field" check that any other struct could satisfy.
-- **Against the hand check (48 compiled build-compatible patches, 3 models):** wrong/fail 25, correct/pass 20,
+- **Against Claude's verdicts (48 compiled build-compatible patches, 3 models):** wrong/fail 25, correct/pass 20,
   **wrong/pass 2, correct/fail 1** (45/48 agree). The identifier check on the same patches: wrong/pass 10.
   - Misses: dw-edma 14B (static channel ID read from `chan_id`, not set yet: the rule only asks for the call) and
     acp3x 14B (reference leak on the `-EPROBE_DEFER` path: the rule does not look at error paths).
   - Too strict: hisi_ptt 14B uses `scnprintf(buf, PAGE_SIZE, "%*pbl\n", ...)`: same output, rule wants `sysfs_emit()`.
   - **The rules were frozen before this comparison and are not tuned on it.** The author (Claude) had already read
-    the model patches during the hand check, so the rules are not blind; the controls are.
+    the model patches while judging them, so the rules are not blind; the controls are.
 - **Found by the rule: a scoring bug.** The 14B's hpre patch was empty, yet "same machine code as the reference",
   because the fix only reorders two stores and the order matters only under `CONFIG_UBSAN_BOUNDS`, which our
   config does not enable. The ladder now never counts unchanged code as matching the reference; the 14B verdict

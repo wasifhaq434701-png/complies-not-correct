@@ -4,7 +4,7 @@ Tasks: {'build-breaking': 33, 'build-compatible': 30}. Compiled patches (local m
 
 ## Funnel per model (63 confirmed tasks)
 
-| model | label | applies | compiles | static | migration | same object | correct (hand-checked) |
+| model | label | applies | compiles | static | migration | same object | correct (Claude's verdict) |
 |---|---|---|---|---|---|---|---|
 | Qwen2.5-Coder 7B | build-breaking (33) | 17 | 13 | 12 | 8 | 11 | 13 |
 | Qwen2.5-Coder 7B | build-compatible (30) | 16 | 12 | 11 | 4 | 3 | 4 |
@@ -26,7 +26,7 @@ Tasks: {'build-breaking': 33, 'build-compatible': 30}. Compiled patches (local m
 
 Difference (breaking − compatible): 48%, interval 31%–66%.
 
-## How well each automatic check matches the hand check (compiled patches; truth/check)
+## How well each automatic check matches Claude's verdicts (compiled patches; verdict/check)
 
 - identifier check, all compiled (7B/14B/GLM runs only): {'correct/fail': 3, 'correct/pass': 51, 'correct/undecided': 18, 'wrong/fail': 17, 'wrong/pass': 10, 'wrong/undecided': 1}
 - migration rung (Coccinelle on build-compatible), build-compatible: {'correct/fail': 2, 'correct/pass': 30, 'wrong/fail': 30, 'wrong/pass': 3}
@@ -63,7 +63,7 @@ Difference (breaking − compatible): 48%, interval 31%–66%.
 
 ## Boot rung (QEMU TCG + KASAN; each variant booted twice)
 
-| task | module | variant | hand check | passed | errors after module load |
+| task | module | variant | Claude's verdict | passed | errors after module load |
 |---|---|---|---|---|---|
 | 175884ecde69 | virtio-gpu | old | old code | 4/4 | - |
 | 175884ecde69 | virtio-gpu | reference | developer's fix | 4/4 | - |

@@ -26,7 +26,7 @@
     'claude-haiku': { 'build-breaking': [33, 27, 26, 26, 17, 22, 25], 'build-compatible': [30, 24, 22, 19, 12, 10, 12] }
   };
   var MN = { 'qwen25c-7b': 'Qwen2.5-Coder 7B', 'qwen25c-14b': 'Qwen2.5-Coder 14B', 'glm47flash': 'GLM-4.7-Flash', 'qwen25c-32b': 'Qwen2.5-Coder 32B', 'claude-haiku': 'Claude Haiku 4.5 · frontier' };
-  var ROWS = ['Tasks', 'Applies', 'Compiles', 'Static checks', 'Migration check', 'Same machine code', 'Correct (hand check)'];
+  var ROWS = ['Tasks', 'Applies', 'Compiles', 'Static checks', 'Migration check', 'Same machine code', 'Correct (Claude’s verdict)'];
   var EX = [
     { kind: 'Functionality dropped', model: 'GLM-4.7-Flash', file: 'virtgpu_plane.c', subject: 'drm/virtio: Convert to atomic_create_state',
       reason: 'Deletes .reset and adds nothing, so the plane never gets a state. Boots crash with a KASAN fault.',
@@ -334,7 +334,7 @@
   var CHUNKS = [
     { g: '97%', tl: 'Result_01\nBuild-breaking', k: 'Correct', v: '97%\n70 / 72', br: 'Interval 92–100%\nOld code stops compiling' },
     { g: '49%', tl: 'Result_02\nBuild-compatible', k: 'Correct', v: '49%\n32 / 65', br: 'Interval 31–66%\nOld code still compiles' },
-    { g: '35', tl: 'Result_03\nCompile, but wrong', k: 'Wrong', v: '35\nof 137', br: '4 local models · 63 tasks\nEvery verdict read by hand' }
+    { g: '35', tl: 'Result_03\nCompile, but wrong', k: 'Wrong', v: '35\nof 137', br: '4 local models · 63 tasks\nVerdicts judged by Claude' }
   ];
   var BXL = [0.62, 0.95, 0.42];
   var STAR_L = [[-1.25, 0.55, 0.35], [-1.05, 0.12, -0.25], [-0.9, -0.62, 0.5], [1.3, 0.85, 0.2], [1.15, 0.15, 0.45], [1.42, -0.42, -0.1], [0.95, -1.18, 0.35],
@@ -431,7 +431,7 @@
   }
 
   // ---------- links carousel at the end ----------
-  var LINKS = [{ k: 'GitHub', href: 'https://github.com/wasifhaq434701-png/complies-is-correct', sub: 'Code, tasks, rules, verdicts' }, { k: 'Findings', href: '#float', sub: 'The numbers' }, { k: 'Back to top', href: '#top', sub: 'Start again' }];
+  var LINKS = [{ k: 'GitHub', href: 'https://github.com/wasifhaq434701-png/complies-not-correct', sub: 'Code, tasks, rules, verdicts' }, { k: 'Findings', href: '#float', sub: 'The numbers' }, { k: 'Back to top', href: '#top', sub: 'Start again' }];
   var car = 0, spinV = 0, track = $('#car-track');
   track.innerHTML = LINKS.map(function (l, i) { return '<a class="car-item" href="' + l.href + '"' + (l.href[0] === '#' ? '' : ' target="_blank" rel="noopener"') + ' data-i="' + i + '">' + l.k + '</a>'; }).join('');
   var carItems = $$('.car-item', track);

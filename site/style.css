@@ -350,3 +350,6 @@ body.pale .gh{color:#16202b;border-color:rgba(22,32,43,.5);text-shadow:none}
   .hero-br{left:20px;right:20px;bottom:84px;width:auto;text-align:left}
   .hero-meta,.hero-tr p,.hero-br p{font-size:14px}
 }
+
+/* the disclosure under the thesis: smaller than the thesis itself */
+.hero-br p.note{font-size:12.5px;line-height:1.5}

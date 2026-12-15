@@ -35,7 +35,7 @@
   <nav aria-label="Sections" class="links">
     <a href="#float">Results</a><a href="#ladder">How we check</a><a href="#checks">Which checks work</a><a href="#boot">Boot test</a><a href="#gallery">Wrong patches</a>
   </nav>
-  <a class="gh mono" href="https://github.com/wasifhaq434701-png/complies-is-correct" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  <a class="gh mono" href="https://github.com/wasifhaq434701-png/complies-not-correct" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
 </header>
 
 <main>
@@ -52,6 +52,7 @@
   <div class="hero-br mono" data-reveal>
     <div class="dim">////// Thesis</div>
     <p>When the old code still compiles, only about half of compiling patches are right.</p>
+    <p class="note">The six checks use no model. The correct/wrong labels were judged by Claude against the developer’s fix, with a reason for each. The author confirmed the 63 tasks but did not review these verdicts.</p>
   </div>
   <a href="#float" class="hero-bl mono"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 V13 M1 8 L6 13 L11 8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Scroll: to explore</a>
 </section>
@@ -66,7 +67,7 @@
     <ol class="sr">
       <li>Build-breaking changes: 97% of compiled patches are correct, 70 of 72. Interval 92–100%.</li>
       <li>Build-compatible changes: 49% of compiled patches are correct, 32 of 65. Interval 31–66%.</li>
-      <li>35 of 137 compiling patches are wrong, from four local models on 63 tasks. Every wrong verdict was read by hand.</li>
+      <li>35 of 137 compiling patches are wrong, from four local models on 63 tasks. Each correct/wrong verdict was judged by Claude against the developer’s fix.</li>
     </ol>
   </div>
 </section>
@@ -99,7 +100,7 @@
     <div class="ladder-ui">
       <div class="mono label" data-scramble>////// 02 — The ladder</div>
       <h2 class="ladder-title" data-split>Six checks, stacked like ice blocks.</h2>
-      <p class="sub" data-reveal>Every patch climbs as far as it can. Counts are over 252 attempts: 63 tasks × 4 local models. No model grades anything.</p>
+      <p class="sub" data-reveal>Every patch climbs as far as it can. Counts are over 252 attempts: 63 tasks × 4 local models. The checks use no model; the correct/wrong labels are Claude’s verdicts.</p>
       <div class="rung-wrap">
         <ol class="ticks" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><span class="tick-fill" id="tick-fill"></span></ol>
         <div class="rungs" id="rungs"></div>
@@ -125,7 +126,7 @@
   <div class="panel wide-ish">
     <div class="mono label" data-scramble>////// 04 — Which checks can tell</div>
     <h2 data-split>A small Coccinelle rule per change catches 30 of 33 wrong patches.</h2>
-    <p class="sub" data-reveal>Each check compared with the hand check, on compiled patches. Rules were frozen before this comparison. Each rule must flag the old file and stay silent on the developer’s fix, and all 30 do.</p>
+    <p class="sub" data-reveal>Each check compared with Claude’s correct/wrong verdicts, on compiled patches. Claude wrote the rules after reading the model patches, so they are not blind to them; they were frozen before this comparison. Each rule must flag the old file and stay silent on the developer’s fix, and all 30 do.</p>
     <div class="scroll-x" data-reveal>
       <table class="t">
         <thead><tr><th scope="col">Check</th><th scope="col" class="n">Wrong, caught</th><th scope="col" class="n w">Wrong, passed</th><th scope="col" class="n">Right, passed</th><th scope="col" class="n">Right, rejected</th></tr></thead>
@@ -156,7 +157,7 @@
     <p class="sub" data-reveal>Three tasks run on devices QEMU can emulate. Each variant is built as a module into a KASAN kernel, loaded, used and unloaded, twice. The old code and the developer’s fix pass all six controls. <strong class="wt">Caught:</strong> two plane patches that delete <code>.reset</code> and add nothing. <strong>Missed:</strong> two half migrations, and three sound-card patches whose bugs live on the probe-error path a normal boot never takes. Haiku 4.5, the frontier comparison, adds two more wrong patches that boot fine; it is not in the counts.</p>
     <div class="scroll-x" data-reveal>
       <table class="t">
-        <thead><tr><th scope="col">Driver</th><th scope="col">Model</th><th scope="col">Hand check</th><th scope="col" class="n">Boots</th></tr></thead>
+        <thead><tr><th scope="col">Driver</th><th scope="col">Model</th><th scope="col">Claude’s verdict</th><th scope="col" class="n">Boots</th></tr></thead>
         <tbody>
           <tr><td>virtio-gpu CRTC</td><td>Qwen 7B</td><td>wrong · half migration</td><td class="n">pass 2/2</td></tr>
           <tr><td>virtio-gpu CRTC</td><td>Qwen 14B</td><td>wrong · half migration</td><td class="n">pass 2/2</td></tr>
@@ -196,7 +197,7 @@
       <div class="card tilt"><div class="neg pop">1 bad fix</div><p>One developer fix (mvumi) is wrong at its own commit: a macro still expands to the old value. “Same as the reference” is not proof either.</p></div>
       <div class="card tilt"><div class="neg pop">3 wrong runs</div><p>of the boot check tested the wrong module, through stale build objects and a parallel install. Hashing every module exposed it.</p></div>
     </div>
-    <p class="fine" data-reveal>Limits: one reviewer, 63 tasks, four open-weight models run locally with greedy decoding. Claude Haiku 4.5 ran as a frontier comparison through the Claude Code CLI, where temperature and output length cannot be set and thinking is on; it is never pooled with the local models. The hand check was done by Claude, so verdicts on a Claude model carry a conflict of interest. Read the numbers as a pilot.</p>
+    <p class="fine" data-reveal>Limits: the correct/wrong verdicts are Claude’s and were not reviewed by a person; 63 tasks; four open-weight models run locally with greedy decoding. Claude Haiku 4.5 ran as a frontier comparison through the Claude Code CLI, where temperature and output length cannot be set and thinking is on; it is never pooled with the local models. Since Claude judged the patches, its verdicts on a Claude model carry a conflict of interest. Read the numbers as a pilot.</p>
   </div>
 </section>
 
@@ -204,7 +205,7 @@
   <div class="end-tl">
     <div class="mono label" data-scramble>////// 08 — Read it. Run it. Argue with it.</div>
     <div class="foot-title" data-split>Compiles ≠ Correct</div>
-    <p data-reveal>Code, the 63 tasks, all 30 rules and every verdict with its reason are on <a href="https://github.com/wasifhaq434701-png/complies-is-correct">GitHub</a>. Kernel code shown is from Linux (GPL-2.0).</p>
+    <p data-reveal>Code, the 63 tasks, all 30 rules and every verdict with its reason are on GitHub: <a href="https://github.com/wasifhaq434701-png/complies-not-correct">github.com/wasifhaq434701-png/complies-not-correct</a>. Kernel code shown is from Linux (GPL-2.0).</p>
   </div>
   <div class="refs mono" data-reveal>
     <div class="dim">////// Related work</div>
