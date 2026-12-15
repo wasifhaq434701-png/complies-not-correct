@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-12T22:08:57",
+ "backend": "openai",
+ "model": "mlx-community/Qwen2.5-Coder-32B-Instruct-4bit",
+ "revision": "d1e3b690c8e225d7795bccddf971ca6be68b2012",
+ "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.41",
+ "host": "a9246f541d01",
+ "rounds": 3,
+ "max_tokens": 2048,
+ "temperature": 0,
+ "chat_template_kwargs": null,
+ "gpu": null,
+ "tasks": 10
+}

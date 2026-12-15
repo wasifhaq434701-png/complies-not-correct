@@ -1,0 +1,30 @@
+# GitHub Actions KVM check (milestone 1). NOT active: copy to .github/workflows/ in a repo only
+# after the user OKs creating one. Answers: is /dev/kvm usable on the standard ubuntu runner,
+# and how fast does QEMU boot a kernel with KVM vs without?
+name: kvm-check
+on: workflow_dispatch
+jobs:
+  kvm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Is /dev/kvm there?
+        run: |
+          ls -la /dev/kvm || echo "RESULT: no /dev/kvm"
+          nproc; free -g | head -2
+      - name: Make it usable by the runner user
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          ls -la /dev/kvm
+      - name: Boot the runner's own kernel in QEMU (KVM, then TCG)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q qemu-system-x86
+          sudo cp /boot/vmlinuz-$(uname -r) vmlinuz && sudo chmod 644 vmlinuz
+          # No root fs: the kernel boots until it panics looking for one. Time to panic = boot cost.
+          for accel in kvm tcg; do
+            start=$(date +%s)
+            timeout 300 qemu-system-x86_64 -accel $accel -m 1G -nographic -no-reboot \
+              -kernel vmlinuz -append "console=ttyS0 panic=-1" > boot_$accel.log 2>&1 || true
+            echo "RESULT $accel: $(( $(date +%s) - start ))s, panic reached: $(grep -c 'Kernel panic' boot_$accel.log)"
+          done

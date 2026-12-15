@@ -1,0 +1,40 @@
+{
+ "batch1": {
+  "date": "2026-12-08",
+  "reviewer": "user",
+  "rows": "1-25",
+  "rejected": {
+   "f65c1fb427aa:tun.c": "not a migration: adds a new exported function (tun_wake_queue) to tun.c",
+   "717dec565a5e:main.c": "not a migration: mlx5-internal locking fix using the driver's own header"
+  }
+ },
+ "batch2": {
+  "date": "2026-12-09",
+  "reviewer": "user (on Claude's pre-screen)",
+  "rows": "26-50",
+  "rejected": {
+   "5c3ea6d3e836:device_cdev.c": "not solvable: vfio_device_get_kvm() is declared in drivers/vfio/vfio.h, not shown to the model",
+   "c24ea935ab2b": "not a migration: comment typo fix",
+   "00290b9ff59e:odp.c": "not a migration: mlx5-internal code move between mlx5_ib and mlx5_core",
+   "a389c4dd55d5": "not a migration: only an error-message string changes",
+   "0259a5f1279f:vxlan_core.c": "not a migration: vxlan changes its own header"
+  },
+  "kept_borderline": {}
+ },
+ "batch3": {
+  "date": "2026-12-09",
+  "reviewer": "user (on Claude's pre-screen)",
+  "rows": "51-75",
+  "rejected": {
+   "319c440e4e45:transport.c": "not solvable: usb_stor_show_sense() signature is in drivers/usb/storage/debug.h, not shown to the model",
+   "a9b0c34507eb:bus.c": "not a migration: ACPI core adds the new arch hook itself",
+   "c83e3d291243:amba-pl011.c": "not a migration: new Braille-console feature",
+   "76574306c1ac:dma-jz4780.c": "not a migration: switches to dma_chan_name(), which already existed",
+   "3802cbc4b41c:handlers.c": "not solvable: GEN6_PCODE_DATA0 is defined in drivers/gpu/drm/i915/i915_reg.h, not shown to the model"
+  },
+  "kept_borderline": {
+   "245e321b61e3:drm_bridge_connector.c": "core code, not a driver (like batch 1 #9)",
+   "e83b47309f73:scsi_debugfs.c": "core code, not a driver (like batch 1 #9)"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.wrangler/
+work/
+linux/
+*.qcow2
+*.img
+
+# private working files, never published
+.claude/
+CLAUDE.md
+IDEAS.md
+PLAN.md
+STARTER_PROMPT.md
+drafts/
+notes/TONIGHT.md
+notes/tonight_report.md
+notes/starter_prompt_8dec.md
+scripts/tonight.sh
+scripts/tonight_haiku.sh
+site/draft.html

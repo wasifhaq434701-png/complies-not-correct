@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-08T19:34:50",
+ "backend": "vllm",
+ "model": "Qwen/Qwen2.5-Coder-7B-Instruct-AWQ",
+ "revision": null,
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "host": "ba3ea681e121",
+ "rounds": 3,
+ "max_tokens": 2048,
+ "temperature": 0,
+ "chat_template_kwargs": null,
+ "gpu": "Tesla T4 + Tesla T4",
+ "vllm": "0.35.0",
+ "model_sha": "8e8ed243bbe6f9a5aff549a0924562fc719b2b8a",
+ "tasks": 5
+}

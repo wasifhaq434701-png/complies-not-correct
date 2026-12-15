@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-12T18:59:10",
+ "backend": "claude -p via scripts/claude_shim.py (user's Claude plan, no API key)",
+ "model": "haiku",
+ "revision": null,
+ "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.41",
+ "host": "f675df87b514",
+ "rounds": 3,
+ "max_tokens": "not settable (CLI default)",
+ "temperature": "not settable (CLI default)",
+ "chat_template_kwargs": null,
+ "gpu": null,
+ "tasks": 63,
+ "model_id": "claude-haiku-4-5-20251001",
+ "cli": "Claude Code 2.1.252",
+ "thinking": "on (CLI default for Haiku 4.5); tokens count thinking + answer",
+ "stated_training_cutoff": "February 2025",
+ "prompt_note": "CLI prefixes the system prompt with one Agent SDK line and appends an environment block and the account email; no CLAUDE.md/memory/tools/MCP (leak check work/tonight/haiku_leakcheck.txt)",
+ "date_ist": "2026-12-13 00:29-01:32"
+}

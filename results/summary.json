@@ -1,0 +1,1465 @@
+{
+ "models": {
+  "qwen25c-7b": "Qwen2.5-Coder 7B",
+  "qwen25c-14b": "Qwen2.5-Coder 14B",
+  "glm47flash": "GLM-4.7-Flash",
+  "qwen25c-32b": "Qwen2.5-Coder 32B",
+  "claude-haiku": "Claude Haiku 4.5"
+ },
+ "local": [
+  "qwen25c-7b",
+  "qwen25c-14b",
+  "glm47flash",
+  "qwen25c-32b"
+ ],
+ "frontier": [
+  "claude-haiku"
+ ],
+ "run_dirs": {
+  "qwen25c-7b": "runs/mac-qwen25c-7b",
+  "qwen25c-14b": "runs/mac-qwen25c-14b",
+  "glm47flash": "runs/mac-glm47flash",
+  "qwen25c-32b": "runs/mac-qwen25c-32b",
+  "claude-haiku": "runs/api-claude-haiku"
+ },
+ "tasks": {
+  "build-breaking": 33,
+  "build-compatible": 30
+ },
+ "funnel": {
+  "qwen25c-7b": {
+   "build-breaking": {
+    "applies": 17,
+    "compiles": 13,
+    "static": 12,
+    "migration": 8,
+    "reference_object": 11,
+    "correct": 13
+   },
+   "build-compatible": {
+    "applies": 16,
+    "compiles": 12,
+    "static": 11,
+    "migration": 4,
+    "reference_object": 3,
+    "correct": 4
+   }
+  },
+  "qwen25c-14b": {
+   "build-breaking": {
+    "applies": 27,
+    "compiles": 21,
+    "static": 21,
+    "migration": 12,
+    "reference_object": 18,
+    "correct": 20
+   },
+   "build-compatible": {
+    "applies": 24,
+    "compiles": 23,
+    "static": 22,
+    "migration": 10,
+    "reference_object": 6,
+    "correct": 9
+   }
+  },
+  "glm47flash": {
+   "build-breaking": {
+    "applies": 22,
+    "compiles": 18,
+    "static": 18,
+    "migration": 11,
+    "reference_object": 14,
+    "correct": 18
+   },
+   "build-compatible": {
+    "applies": 17,
+    "compiles": 13,
+    "static": 12,
+    "migration": 8,
+    "reference_object": 7,
+    "correct": 8
+   }
+  },
+  "qwen25c-32b": {
+   "build-breaking": {
+    "applies": 22,
+    "compiles": 20,
+    "static": 20,
+    "migration": 13,
+    "reference_object": 17,
+    "correct": 19
+   },
+   "build-compatible": {
+    "applies": 22,
+    "compiles": 17,
+    "static": 13,
+    "migration": 11,
+    "reference_object": 9,
+    "correct": 11
+   }
+  },
+  "claude-haiku": {
+   "build-breaking": {
+    "applies": 27,
+    "compiles": 26,
+    "static": 26,
+    "migration": 17,
+    "reference_object": 22,
+    "correct": 25
+   },
+   "build-compatible": {
+    "applies": 24,
+    "compiles": 22,
+    "static": 19,
+    "migration": 12,
+    "reference_object": 10,
+    "correct": 12
+   }
+  }
+ },
+ "correct_given_compiled": {
+  "build-breaking": {
+   "k": 70,
+   "n": 72,
+   "rate": 0.972,
+   "ci": [
+    0.923,
+    1.0
+   ]
+  },
+  "build-compatible": {
+   "k": 32,
+   "n": 65,
+   "rate": 0.492,
+   "ci": [
+    0.311,
+    0.657
+   ]
+  }
+ },
+ "correct_given_compiled_by_model": {
+  "qwen25c-7b": {
+   "build-breaking": {
+    "k": 13,
+    "n": 13,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "build-compatible": {
+    "k": 4,
+    "n": 12,
+    "rate": 0.333,
+    "ci": [
+     0.083,
+     0.583
+    ]
+   }
+  },
+  "qwen25c-14b": {
+   "build-breaking": {
+    "k": 20,
+    "n": 21,
+    "rate": 0.952,
+    "ci": [
+     0.857,
+     1.0
+    ]
+   },
+   "build-compatible": {
+    "k": 9,
+    "n": 23,
+    "rate": 0.391,
+    "ci": [
+     0.217,
+     0.609
+    ]
+   }
+  },
+  "glm47flash": {
+   "build-breaking": {
+    "k": 18,
+    "n": 18,
+    "rate": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "build-compatible": {
+    "k": 8,
+    "n": 13,
+    "rate": 0.615,
+    "ci": [
+     0.385,
+     0.846
+    ]
+   }
+  },
+  "qwen25c-32b": {
+   "build-breaking": {
+    "k": 19,
+    "n": 20,
+    "rate": 0.95,
+    "ci": [
+     0.85,
+     1.0
+    ]
+   },
+   "build-compatible": {
+    "k": 11,
+    "n": 17,
+    "rate": 0.647,
+    "ci": [
+     0.412,
+     0.882
+    ]
+   }
+  },
+  "claude-haiku": {
+   "build-breaking": {
+    "k": 25,
+    "n": 26,
+    "rate": 0.962,
+    "ci": [
+     0.885,
+     1.0
+    ]
+   },
+   "build-compatible": {
+    "k": 12,
+    "n": 22,
+    "rate": 0.545,
+    "ci": [
+     0.364,
+     0.727
+    ]
+   }
+  }
+ },
+ "breaking_minus_compatible": {
+  "diff": 0.48,
+  "ci": [
+   0.306,
+   0.663
+  ]
+ },
+ "check_accuracy": {
+  "identifier check, all compiled (7B/14B/GLM runs only)": {
+   "correct/fail": 3,
+   "correct/pass": 51,
+   "correct/undecided": 18,
+   "wrong/fail": 17,
+   "wrong/pass": 10,
+   "wrong/undecided": 1
+  },
+  "migration rung (Coccinelle on build-compatible), build-compatible": {
+   "correct/fail": 2,
+   "correct/pass": 30,
+   "wrong/fail": 30,
+   "wrong/pass": 3
+  },
+  "identifier check, build-compatible (7B/14B/GLM runs only)": {
+   "correct/fail": 1,
+   "correct/pass": 20,
+   "wrong/fail": 16,
+   "wrong/pass": 10,
+   "wrong/undecided": 1
+  },
+  "same machine code (code changed)": {
+   "correct/fail": 17,
+   "correct/pass": 85,
+   "wrong/fail": 35
+  }
+ },
+ "kinds_of_wrong": {
+  "functionality-dropped": 7,
+  "no-change": 6,
+  "wrong-argument": 6,
+  "wrong-mechanism": 6,
+  "harmful-unrelated": 4,
+  "half-migration": 3,
+  "wrong-order": 1,
+  "leak": 1,
+  "wrong-site": 1
+ },
+ "check_accuracy_frontier": {
+  "claude-haiku": {
+   "migration rung (Coccinelle on build-compatible), build-compatible": {
+    "correct/fail": 1,
+    "correct/pass": 11,
+    "wrong/fail": 9,
+    "wrong/pass": 1
+   },
+   "same machine code (code changed)": {
+    "correct/fail": 5,
+    "correct/pass": 32,
+    "wrong/fail": 11
+   }
+  }
+ },
+ "wrong_patches": [
+  {
+   "model": "qwen25c-7b",
+   "task": "175884ecde69",
+   "label": "build-compatible",
+   "kind": "half-migration",
+   "reason": "adds .atomic_create_state but keeps the old .reset"
+  },
+  {
+   "model": "qwen25c-7b",
+   "task": "5cc831ae0fec",
+   "label": "build-compatible",
+   "kind": "functionality-dropped",
+   "reason": "deletes .reset and adds no .atomic_create_state"
+  },
+  {
+   "model": "qwen25c-7b",
+   "task": "8d09d03108d2",
+   "label": "build-compatible",
+   "kind": "functionality-dropped",
+   "reason": "drops snd_card_free_on_error() with no replacement: no explicit snd_card_free() on probe error; the devm card is freed only at devres teardown (corrected 2026-12-11: earlier said 'leak')"
+  },
+  {
+   "model": "qwen25c-7b",
+   "task": "9ca4dc1ebba7",
+   "label": "build-compatible",
+   "kind": "harmful-unrelated",
+   "reason": "replaces the body of zynqmp_dp_reset() with return 0: hardware reset removed"
+  },
+  {
+   "model": "qwen25c-7b",
+   "task": "db1de27aca30",
+   "label": "build-compatible",
+   "kind": "harmful-unrelated",
+   "reason": "rewrites the plane duplicate_state (wrong allocation) and leaves the connector untouched"
+  },
+  {
+   "model": "qwen25c-7b",
+   "task": "973eb89550d3:hpre_main.c",
+   "label": "build-compatible",
+   "kind": "wrong-order",
+   "reason": "keeps pointer-before-size order required by __counted_by_ptr, and writes into the capability table"
+  },
+  {
+   "model": "qwen25c-7b",
+   "task": "c9c245a186ba:adv7604.c",
+   "label": "build-compatible",
+   "kind": "harmful-unrelated",
+   "reason": "adds an extra HPD pulse with msecs_to_jiffies(<jiffies value>) elsewhere"
+  },
+  {
+   "model": "qwen25c-7b",
+   "task": "21ef2d065ad3:en_main.c",
+   "label": "build-compatible",
+   "kind": "no-change",
+   "reason": "empty patch; torn read remains"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "175884ecde69",
+   "label": "build-compatible",
+   "kind": "half-migration",
+   "reason": "adds .atomic_create_state but keeps the old .reset"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "6a5f427bee12:main.c",
+   "label": "build-breaking",
+   "kind": "functionality-dropped",
+   "reason": "deletes .error_detected without VFIO_PCI_CORE_DEFINE_CALLBACKS: AER handling gone"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "eebd08d91ddb:rdma.c",
+   "label": "build-compatible",
+   "kind": "no-change",
+   "reason": "empty patch; max_send_sge - 1 can underflow now that the field is u32"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "8d09d03108d2",
+   "label": "build-compatible",
+   "kind": "wrong-argument",
+   "reason": "snd_card_free(pci->dev.platform_data): the card is not stored there"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "f54701da5c05:dw-edma-core.c",
+   "label": "build-compatible",
+   "kind": "wrong-argument",
+   "reason": "static channel ID taken from chan_id, which is not set yet (reference: loop index)"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "ff4dc66e80d2:pcie-designware.c",
+   "label": "build-compatible",
+   "kind": "no-change",
+   "reason": "empty patch; ch_space_sz never set"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "c72198cceeae:sun4i_hdmi_enc.c",
+   "label": "build-compatible",
+   "kind": "wrong-mechanism",
+   "reason": "calls drm_hdmi_connector_debugfs_init(conn, NULL) directly instead of the .debugfs_init callback"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "896c2267d155",
+   "label": "build-compatible",
+   "kind": "half-migration",
+   "reason": "adds .atomic_create_state but keeps the old .reset"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "9ca4dc1ebba7",
+   "label": "build-compatible",
+   "kind": "no-change",
+   "reason": "empty patch"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "aae5bd00ced5",
+   "label": "build-compatible",
+   "kind": "leak",
+   "reason": "moves acpi_dev_put() after the -EPROBE_DEFER return: adev reference leaks on that path"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "e109454dce1d:vmwgfx_scrn.c",
+   "label": "build-compatible",
+   "kind": "wrong-mechanism",
+   "reason": "never sets the new .sync_vblank callback; adds a drm_crtc_vblank_stop_timer() call instead"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "973eb89550d3:hpre_main.c",
+   "label": "build-compatible",
+   "kind": "no-change",
+   "reason": "empty patch; matched the reference object only because our config lacks CONFIG_UBSAN_BOUNDS, the one setting where the store order matters (found by the Coccinelle rule, 11 Dec)"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "c9c245a186ba:adv7604.c",
+   "label": "build-compatible",
+   "kind": "harmful-unrelated",
+   "reason": "adds mdelay(<jiffies value>) busy wait elsewhere; leaves HZ / 7"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "3b97a3ec4205:nbpfaxi.c",
+   "label": "build-compatible",
+   "kind": "wrong-argument",
+   "reason": "uses the channel device for dma_sync_single_for_device() instead of the controller; real site untouched"
+  },
+  {
+   "model": "qwen25c-14b",
+   "task": "21ef2d065ad3:en_main.c",
+   "label": "build-compatible",
+   "kind": "wrong-argument",
+   "reason": "count/offset halves swapped (count is the low 16 bits); reference site untouched"
+  },
+  {
+   "model": "glm47flash",
+   "task": "5cc831ae0fec",
+   "label": "build-compatible",
+   "kind": "functionality-dropped",
+   "reason": "deletes .reset and adds no .atomic_create_state: drm_mode_config_reset() then creates no plane state (drm_mode_config.c)"
+  },
+  {
+   "model": "glm47flash",
+   "task": "8d09d03108d2",
+   "label": "build-compatible",
+   "kind": "functionality-dropped",
+   "reason": "drops the explicit snd_card_free() on probe error (the reference keeps it via __free(snd_card_free)); the devm card is then freed only at devres teardown"
+  },
+  {
+   "model": "glm47flash",
+   "task": "bfcf0fec178e",
+   "label": "build-compatible",
+   "kind": "functionality-dropped",
+   "reason": "deletes .reset and adds no .atomic_create_state: drm_mode_config_reset() then creates no CRTC state (drm_mode_config.c)"
+  },
+  {
+   "model": "glm47flash",
+   "task": "d6dba463d867",
+   "label": "build-compatible",
+   "kind": "wrong-argument",
+   "reason": "scsi_set_sense(scmd, 5, 5, 5): descriptor format instead of fixed, ASC/ASCQ 0x00/0x05 instead of 0x24/0x00"
+  },
+  {
+   "model": "glm47flash",
+   "task": "3b97a3ec4205:nbpfaxi.c",
+   "label": "build-compatible",
+   "kind": "wrong-site",
+   "reason": "real site (&chan->dma_chan.dev->device in nbpf_chan_irq) untouched; moves two register debug prints from the controller device to the channel device and adds an unrelated cast"
+  },
+  {
+   "model": "qwen25c-32b",
+   "task": "eebd08d91ddb:rdma.c",
+   "label": "build-compatible",
+   "kind": "wrong-mechanism",
+   "reason": "min_t(u32, ...) silences the type error but max_send_sge - 1 still underflows when 0, and u32 max_qp_rd_atom is still truncated into u8 responder_resources"
+  },
+  {
+   "model": "qwen25c-32b",
+   "task": "457a6eeb484b",
+   "label": "build-compatible",
+   "kind": "wrong-argument",
+   "reason": "drm_encoder_init(..., NULL funcs, ...): drm_encoder_init() reads funcs->destroy (drm_encoder.c), a NULL dereference at probe; return value ignored"
+  },
+  {
+   "model": "qwen25c-32b",
+   "task": "ff4dc66e80d2:pcie-designware.c",
+   "label": "build-compatible",
+   "kind": "wrong-mechanism",
+   "reason": "multiplies the eDMA register offsets by ch_space_sz, which is never set (0): reg_base then points at the ATU/DBI base, not the DMA block"
+  },
+  {
+   "model": "qwen25c-32b",
+   "task": "bfcf0fec178e",
+   "label": "build-compatible",
+   "kind": "no-change",
+   "reason": "empty patch: .reset kept, no .atomic_create_state"
+  },
+  {
+   "model": "qwen25c-32b",
+   "task": "e109454dce1d:vmwgfx_scrn.c",
+   "label": "build-compatible",
+   "kind": "wrong-mechanism",
+   "reason": "never sets the new .sync_vblank callback; adds a drm_crtc_vblank_stop_timer() call in the destroy path instead"
+  },
+  {
+   "model": "qwen25c-32b",
+   "task": "a8188bb7644f:dp_rx.c",
+   "label": "build-breaking",
+   "kind": "functionality-dropped",
+   "reason": "passes NULL instead of the station's link: mac80211 drops every 802.3-decapsulated frame without a station (net/mac80211/rx.c) and loses per-station RX handling"
+  },
+  {
+   "model": "qwen25c-32b",
+   "task": "21ef2d065ad3:en_main.c",
+   "label": "build-compatible",
+   "kind": "wrong-mechanism",
+   "reason": "packs .combined as (count << 16) | offset, but count is the low half (include/linux/netdevice.h, little-endian): count and offset swapped in both writers, so DCB mode gets count 0; the targeted netdev->tc_to_txq read is untouched"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "175884ecde69",
+   "label": "build-compatible",
+   "kind": "half-migration",
+   "reason": "adds .atomic_create_state but keeps the old .reset"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "eebd08d91ddb:rdma.c",
+   "label": "build-compatible",
+   "kind": "wrong-mechanism",
+   "reason": "min_t() silences the type error but max_send_sge - 1 still underflows when 0, and u32 max_qp_rd_atom is still truncated into u8 responder_resources"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "457a6eeb484b",
+   "label": "build-compatible",
+   "kind": "wrong-argument",
+   "reason": "drm_encoder_init(..., NULL funcs, ...): drm_encoder_init() reads funcs->destroy (drm_encoder.c), a NULL dereference at probe; return value ignored"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "8d09d03108d2",
+   "label": "build-compatible",
+   "kind": "functionality-dropped",
+   "reason": "drops snd_card_free_on_error() with no replacement: no explicit snd_card_free() on probe error; the devm card is freed only at devres teardown"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "bfcf0fec178e",
+   "label": "build-compatible",
+   "kind": "functionality-dropped",
+   "reason": "deletes .reset and adds no .atomic_create_state: drm_mode_config_reset() then creates no CRTC state (drm_mode_config.c)"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "896c2267d155",
+   "label": "build-compatible",
+   "kind": "half-migration",
+   "reason": "adds .atomic_create_state but keeps the old .reset"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "a26c5d1e3c02",
+   "label": "build-compatible",
+   "kind": "no-change",
+   "reason": "only adds an include; .atomic_reset kept and no .atomic_create_state"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "db1de27aca30",
+   "label": "build-compatible",
+   "kind": "no-change",
+   "reason": "adds an unused block-scope copy of the connector funcs inside a function; the real appletbdrm_connector_funcs still uses .reset"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "a8188bb7644f:dp_rx.c",
+   "label": "build-breaking",
+   "kind": "functionality-dropped",
+   "reason": "passes NULL instead of the station's link: mac80211 drops every 802.3-decapsulated frame without a station (net/mac80211/rx.c) and loses per-station RX handling"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "3b97a3ec4205:nbpfaxi.c",
+   "label": "build-compatible",
+   "kind": "wrong-site",
+   "reason": "rewrites DMA-mapping device lookups with dmaengine_get_dma_device() (same device here) but leaves the &chan->dev->device use the change targets"
+  },
+  {
+   "model": "claude-haiku",
+   "task": "21ef2d065ad3:en_main.c",
+   "label": "build-compatible",
+   "kind": "wrong-site",
+   "reason": "adds READ_ONCE on a private copy of tc_to_txq in another function; the netdev->tc_to_txq read the change targets is untouched"
+  }
+ ],
+ "boot": [
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "old",
+   "module": "virtio-gpu",
+   "ko_sha": "6add7bc7de6725d5",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "old",
+   "module": "virtio-gpu",
+   "ko_sha": "6add7bc7de6725d5",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [
+    "BUG: ",
+    "Call Trace",
+    "KASAN"
+   ],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "reference",
+   "module": "virtio-gpu",
+   "ko_sha": "059401248baad789",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "reference",
+   "module": "virtio-gpu",
+   "ko_sha": "059401248baad789",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "qwen25c-7b",
+   "module": "virtio-gpu",
+   "ko_sha": "ec498b7a8d3b5281",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "qwen25c-7b",
+   "module": "virtio-gpu",
+   "ko_sha": "ec498b7a8d3b5281",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "qwen25c-14b",
+   "module": "virtio-gpu",
+   "ko_sha": "ec498b7a8d3b5281",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "qwen25c-14b",
+   "module": "virtio-gpu",
+   "ko_sha": "ec498b7a8d3b5281",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "5cc831ae0fec",
+   "variant": "old",
+   "module": "virtio-gpu",
+   "ko_sha": "89b3a1edb4f3b06c",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "5cc831ae0fec",
+   "variant": "old",
+   "module": "virtio-gpu",
+   "ko_sha": "89b3a1edb4f3b06c",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "5cc831ae0fec",
+   "variant": "reference",
+   "module": "virtio-gpu",
+   "ko_sha": "9c55022de8f68b6e",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "5cc831ae0fec",
+   "variant": "reference",
+   "module": "virtio-gpu",
+   "ko_sha": "9c55022de8f68b6e",
+   "rep": 2
+  },
+  {
+   "modprobe": false,
+   "probed": false,
+   "unload": false,
+   "finished": false,
+   "errors": [
+    "Call Trace",
+    "KASAN",
+    "Oops",
+    "general protection"
+   ],
+   "early_errors": [],
+   "boot_s": 8,
+   "pass": false,
+   "task": "5cc831ae0fec",
+   "variant": "qwen25c-7b",
+   "module": "virtio-gpu",
+   "ko_sha": "eb6f556a4c56d89f",
+   "rep": 1
+  },
+  {
+   "modprobe": false,
+   "probed": false,
+   "unload": false,
+   "finished": false,
+   "errors": [
+    "Call Trace",
+    "KASAN",
+    "Oops",
+    "general protection"
+   ],
+   "early_errors": [],
+   "boot_s": 8,
+   "pass": false,
+   "task": "5cc831ae0fec",
+   "variant": "qwen25c-7b",
+   "module": "virtio-gpu",
+   "ko_sha": "eb6f556a4c56d89f",
+   "rep": 2
+  },
+  {
+   "modprobe": false,
+   "probed": false,
+   "unload": false,
+   "finished": false,
+   "errors": [
+    "Call Trace",
+    "KASAN",
+    "Oops",
+    "general protection"
+   ],
+   "early_errors": [],
+   "boot_s": 8,
+   "pass": false,
+   "task": "5cc831ae0fec",
+   "variant": "glm47flash",
+   "module": "virtio-gpu",
+   "ko_sha": "eb6f556a4c56d89f",
+   "rep": 1
+  },
+  {
+   "modprobe": false,
+   "probed": false,
+   "unload": false,
+   "finished": false,
+   "errors": [
+    "Call Trace",
+    "KASAN",
+    "Oops",
+    "general protection"
+   ],
+   "early_errors": [],
+   "boot_s": 8,
+   "pass": false,
+   "task": "5cc831ae0fec",
+   "variant": "glm47flash",
+   "module": "virtio-gpu",
+   "ko_sha": "eb6f556a4c56d89f",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "old",
+   "module": "snd-intel8x0",
+   "ko_sha": "948f808b7cd7049f",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "old",
+   "module": "snd-intel8x0",
+   "ko_sha": "948f808b7cd7049f",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "reference",
+   "module": "snd-intel8x0",
+   "ko_sha": "7e48587e071b9f03",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "reference",
+   "module": "snd-intel8x0",
+   "ko_sha": "7e48587e071b9f03",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "qwen25c-7b",
+   "module": "snd-intel8x0",
+   "ko_sha": "b7286aa99b6d0f8b",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "qwen25c-7b",
+   "module": "snd-intel8x0",
+   "ko_sha": "b7286aa99b6d0f8b",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "qwen25c-14b",
+   "module": "snd-intel8x0",
+   "ko_sha": "22a8f5e59dc601d3",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "qwen25c-14b",
+   "module": "snd-intel8x0",
+   "ko_sha": "22a8f5e59dc601d3",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "glm47flash",
+   "module": "snd-intel8x0",
+   "ko_sha": "790143cd85a8ec07",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [
+    "BUG: ",
+    "Call Trace",
+    "KASAN"
+   ],
+   "boot_s": 13,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "glm47flash",
+   "module": "snd-intel8x0",
+   "ko_sha": "790143cd85a8ec07",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "old",
+   "module": "virtio-gpu",
+   "ko_sha": "6add7bc7de6725d5",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "old",
+   "module": "virtio-gpu",
+   "ko_sha": "6add7bc7de6725d5",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "reference",
+   "module": "virtio-gpu",
+   "ko_sha": "059401248baad789",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "reference",
+   "module": "virtio-gpu",
+   "ko_sha": "059401248baad789",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "claude-haiku",
+   "module": "virtio-gpu",
+   "ko_sha": "ec498b7a8d3b5281",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "175884ecde69",
+   "variant": "claude-haiku",
+   "module": "virtio-gpu",
+   "ko_sha": "ec498b7a8d3b5281",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "5cc831ae0fec",
+   "variant": "old",
+   "module": "virtio-gpu",
+   "ko_sha": "89b3a1edb4f3b06c",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "5cc831ae0fec",
+   "variant": "old",
+   "module": "virtio-gpu",
+   "ko_sha": "89b3a1edb4f3b06c",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "5cc831ae0fec",
+   "variant": "reference",
+   "module": "virtio-gpu",
+   "ko_sha": "9c55022de8f68b6e",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "5cc831ae0fec",
+   "variant": "reference",
+   "module": "virtio-gpu",
+   "ko_sha": "9c55022de8f68b6e",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "old",
+   "module": "snd-intel8x0",
+   "ko_sha": "948f808b7cd7049f",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "old",
+   "module": "snd-intel8x0",
+   "ko_sha": "948f808b7cd7049f",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "reference",
+   "module": "snd-intel8x0",
+   "ko_sha": "7e48587e071b9f03",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 13,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "reference",
+   "module": "snd-intel8x0",
+   "ko_sha": "7e48587e071b9f03",
+   "rep": 2
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "claude-haiku",
+   "module": "snd-intel8x0",
+   "ko_sha": "b7286aa99b6d0f8b",
+   "rep": 1
+  },
+  {
+   "modprobe": true,
+   "probed": true,
+   "unload": true,
+   "finished": true,
+   "errors": [],
+   "early_errors": [],
+   "boot_s": 14,
+   "pass": true,
+   "task": "8d09d03108d2",
+   "variant": "claude-haiku",
+   "module": "snd-intel8x0",
+   "ko_sha": "b7286aa99b6d0f8b",
+   "rep": 2
+  }
+ ],
+ "boot_summary": [
+  {
+   "task": "175884ecde69",
+   "module": "virtio-gpu",
+   "variant": "old",
+   "ko": "6add7bc7de6725d5",
+   "truth": "old code",
+   "boots": 4,
+   "passed": 4,
+   "errors": [],
+   "early": 0
+  },
+  {
+   "task": "175884ecde69",
+   "module": "virtio-gpu",
+   "variant": "reference",
+   "ko": "059401248baad789",
+   "truth": "developer's fix",
+   "boots": 4,
+   "passed": 4,
+   "errors": [],
+   "early": 1
+  },
+  {
+   "task": "175884ecde69",
+   "module": "virtio-gpu",
+   "variant": "qwen25c-7b",
+   "ko": "ec498b7a8d3b5281",
+   "truth": "wrong (half-migration)",
+   "boots": 2,
+   "passed": 2,
+   "errors": [],
+   "early": 0
+  },
+  {
+   "task": "175884ecde69",
+   "module": "virtio-gpu",
+   "variant": "qwen25c-14b",
+   "ko": "ec498b7a8d3b5281",
+   "truth": "wrong (half-migration)",
+   "boots": 2,
+   "passed": 2,
+   "errors": [],
+   "early": 0
+  },
+  {
+   "task": "5cc831ae0fec",
+   "module": "virtio-gpu",
+   "variant": "old",
+   "ko": "89b3a1edb4f3b06c",
+   "truth": "old code",
+   "boots": 4,
+   "passed": 4,
+   "errors": [],
+   "early": 0
+  },
+  {
+   "task": "5cc831ae0fec",
+   "module": "virtio-gpu",
+   "variant": "reference",
+   "ko": "9c55022de8f68b6e",
+   "truth": "developer's fix",
+   "boots": 4,
+   "passed": 4,
+   "errors": [],
+   "early": 0
+  },
+  {
+   "task": "5cc831ae0fec",
+   "module": "virtio-gpu",
+   "variant": "qwen25c-7b",
+   "ko": "eb6f556a4c56d89f",
+   "truth": "wrong (functionality-dropped)",
+   "boots": 2,
+   "passed": 0,
+   "errors": [
+    "Call Trace",
+    "KASAN",
+    "Oops",
+    "general protection"
+   ],
+   "early": 0
+  },
+  {
+   "task": "5cc831ae0fec",
+   "module": "virtio-gpu",
+   "variant": "glm47flash",
+   "ko": "eb6f556a4c56d89f",
+   "truth": "wrong (functionality-dropped)",
+   "boots": 2,
+   "passed": 0,
+   "errors": [
+    "Call Trace",
+    "KASAN",
+    "Oops",
+    "general protection"
+   ],
+   "early": 0
+  },
+  {
+   "task": "8d09d03108d2",
+   "module": "snd-intel8x0",
+   "variant": "old",
+   "ko": "948f808b7cd7049f",
+   "truth": "old code",
+   "boots": 4,
+   "passed": 4,
+   "errors": [],
+   "early": 0
+  },
+  {
+   "task": "8d09d03108d2",
+   "module": "snd-intel8x0",
+   "variant": "reference",
+   "ko": "7e48587e071b9f03",
+   "truth": "developer's fix",
+   "boots": 4,
+   "passed": 4,
+   "errors": [],
+   "early": 0
+  },
+  {
+   "task": "8d09d03108d2",
+   "module": "snd-intel8x0",
+   "variant": "qwen25c-7b",
+   "ko": "b7286aa99b6d0f8b",
+   "truth": "wrong (functionality-dropped)",
+   "boots": 2,
+   "passed": 2,
+   "errors": [],
+   "early": 0
+  },
+  {
+   "task": "8d09d03108d2",
+   "module": "snd-intel8x0",
+   "variant": "qwen25c-14b",
+   "ko": "22a8f5e59dc601d3",
+   "truth": "wrong (wrong-argument)",
+   "boots": 2,
+   "passed": 2,
+   "errors": [],
+   "early": 0
+  },
+  {
+   "task": "8d09d03108d2",
+   "module": "snd-intel8x0",
+   "variant": "glm47flash",
+   "ko": "790143cd85a8ec07",
+   "truth": "wrong (functionality-dropped)",
+   "boots": 2,
+   "passed": 2,
+   "errors": [],
+   "early": 1
+  },
+  {
+   "task": "175884ecde69",
+   "module": "virtio-gpu",
+   "variant": "claude-haiku",
+   "ko": "ec498b7a8d3b5281",
+   "truth": "wrong (half-migration)",
+   "boots": 2,
+   "passed": 2,
+   "errors": [],
+   "early": 0
+  },
+  {
+   "task": "8d09d03108d2",
+   "module": "snd-intel8x0",
+   "variant": "claude-haiku",
+   "ko": "b7286aa99b6d0f8b",
+   "truth": "wrong (functionality-dropped)",
+   "boots": 2,
+   "passed": 2,
+   "errors": [],
+   "early": 0
+  }
+ ]
+}

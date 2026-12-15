@@ -1,0 +1,6 @@
+# Cache rules for Cloudflare Pages / Netlify (GitHub Pages ignores this file).
+# three.js is pinned to one version, so its files never change.
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/models/*
+  Cache-Control: public, max-age=86400

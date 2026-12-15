@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-11T11:13:25",
+ "backend": "openai",
+ "model": "mlx-community/GLM-4.7-Flash-4bit",
+ "revision": "1454cffb1a21737e162f508e5bc70be9def89276",
+ "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.41",
+ "host": "b08b414f1845",
+ "rounds": 3,
+ "max_tokens": 2048,
+ "temperature": 0,
+ "chat_template_kwargs": {
+  "enable_thinking": false
+ },
+ "gpu": null,
+ "tasks": 10
+}

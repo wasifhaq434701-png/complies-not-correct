@@ -1,0 +1,554 @@
+[
+ {
+  "model": "qwen25c-14b",
+  "task": "1f6f88105e1d:veth.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "skb_netmem_ref(x, false) calls get_netmem(x) (include/linux/skbuff_ref.h)",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "175884ecde69",
+  "verdict": "wrong",
+  "kind": "half-migration",
+  "reason": "adds .atomic_create_state but keeps the old .reset",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "175884ecde69",
+  "verdict": "wrong",
+  "kind": "half-migration",
+  "reason": "adds .atomic_create_state but keeps the old .reset",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "6a5f427bee12:main.c",
+  "verdict": "wrong",
+  "kind": "functionality-dropped",
+  "reason": "deletes .error_detected without VFIO_PCI_CORE_DEFINE_CALLBACKS: AER handling gone",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "eebd08d91ddb:rdma.c",
+  "verdict": "wrong",
+  "kind": "no-change",
+  "reason": "empty patch; max_send_sge - 1 can underflow now that the field is u32",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "ff4dc66e80d2:pcie-designware.c",
+  "verdict": "wrong",
+  "kind": "no-change",
+  "reason": "empty patch; ch_space_sz never set",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "6ccc5b5fc1d3:disp.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "includes the new fbdev header instead of only removing the old one",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "6ccc5b5fc1d3:disp.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "includes the new fbdev header instead of only removing the old one",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "8d09d03108d2",
+  "verdict": "wrong",
+  "kind": "wrong-argument",
+  "reason": "snd_card_free(pci->dev.platform_data): the card is not stored there",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "8d09d03108d2",
+  "verdict": "wrong",
+  "kind": "functionality-dropped",
+  "reason": "drops snd_card_free_on_error() with no replacement: no explicit snd_card_free() on probe error; the devm card is freed only at devres teardown (corrected 2026-12-11: earlier said 'leak')",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "f54701da5c05:dw-edma-core.c",
+  "verdict": "likely_wrong",
+  "kind": "wrong-argument",
+  "reason": "static channel ID taken from chan_id, which is not set yet (reference: loop index)",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "c72198cceeae:sun4i_hdmi_enc.c",
+  "verdict": "likely_wrong",
+  "kind": "wrong-mechanism",
+  "reason": "calls drm_hdmi_connector_debugfs_init(conn, NULL) directly instead of the .debugfs_init callback",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "5cc831ae0fec",
+  "verdict": "wrong",
+  "kind": "functionality-dropped",
+  "reason": "deletes .reset and adds no .atomic_create_state",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "896c2267d155",
+  "verdict": "wrong",
+  "kind": "half-migration",
+  "reason": "adds .atomic_create_state but keeps the old .reset",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "9ca4dc1ebba7",
+  "verdict": "wrong",
+  "kind": "no-change",
+  "reason": "empty patch",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "9ca4dc1ebba7",
+  "verdict": "wrong",
+  "kind": "harmful-unrelated",
+  "reason": "replaces the body of zynqmp_dp_reset() with return 0: hardware reset removed",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "aae5bd00ced5",
+  "verdict": "wrong",
+  "kind": "leak",
+  "reason": "moves acpi_dev_put() after the -EPROBE_DEFER return: adev reference leaks on that path",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "db1de27aca30",
+  "verdict": "wrong",
+  "kind": "harmful-unrelated",
+  "reason": "rewrites the plane duplicate_state (wrong allocation) and leaves the connector untouched",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "9041d5897d8a",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "scnprintf(buf, PAGE_SIZE, ...) instead of sysfs_emit(): same output",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "8e3e2870c03e",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "keeps an explicit NULL check before the new helper",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "d6dba463d867",
+  "verdict": "correct",
+  "kind": "better-than-reference",
+  "reason": "passes 0x2400 (asc 0x24); the reference passes 0x24 because the old scsi_proto.h macro wins at that commit (preprocessed); fixed 11 commits later by ddfb3e0257, never in a release",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "e109454dce1d:vmwgfx_scrn.c",
+  "verdict": "wrong",
+  "kind": "wrong-mechanism",
+  "reason": "never sets the new .sync_vblank callback; adds a drm_crtc_vblank_stop_timer() call instead",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "973eb89550d3:hpre_main.c",
+  "verdict": "wrong",
+  "kind": "wrong-order",
+  "reason": "keeps pointer-before-size order required by __counted_by_ptr, and writes into the capability table",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "c9c245a186ba:adv7604.c",
+  "verdict": "wrong",
+  "kind": "harmful-unrelated",
+  "reason": "adds mdelay(<jiffies value>) busy wait elsewhere; leaves HZ / 7",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "c9c245a186ba:adv7604.c",
+  "verdict": "wrong",
+  "kind": "harmful-unrelated",
+  "reason": "adds an extra HPD pulse with msecs_to_jiffies(<jiffies value>) elsewhere",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "3b97a3ec4205:nbpfaxi.c",
+  "verdict": "wrong",
+  "kind": "wrong-argument",
+  "reason": "uses the channel device for dma_sync_single_for_device() instead of the controller; real site untouched",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "2430df635a59:rocker_main.c",
+  "verdict": "correct",
+  "kind": "valid-alternative",
+  "reason": "arp_table(dev_net(n->dev)), the kernel's own idiom (include/net/arp.h); reference uses init_net",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "2430df635a59:rocker_main.c",
+  "verdict": "correct",
+  "kind": "valid-alternative",
+  "reason": "arp_table(dev_net(n->dev)), the kernel's own idiom (include/net/arp.h); reference uses init_net",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "21ef2d065ad3:en_main.c",
+  "verdict": "wrong",
+  "kind": "wrong-argument",
+  "reason": "count/offset halves swapped (count is the low 16 bits); reference site untouched",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "21ef2d065ad3:en_main.c",
+  "verdict": "wrong",
+  "kind": "no-change",
+  "reason": "empty patch; torn read remains",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-7b",
+  "task": "4c461ee2b2a5:leapraid_func.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "same call, declaration merged with assignment",
+  "checked": "2026-12-09, Claude, read against the reference and headers"
+ },
+ {
+  "model": "glm47flash",
+  "task": "1f6f88105e1d:veth.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "get_netmem(skb_frag_netmem(frag)) through a temporary, same calls as the reference",
+  "checked": "2026-12-11, Claude, read against the reference and headers"
+ },
+ {
+  "model": "glm47flash",
+  "task": "5cc831ae0fec",
+  "verdict": "wrong",
+  "kind": "functionality-dropped",
+  "reason": "deletes .reset and adds no .atomic_create_state: drm_mode_config_reset() then creates no plane state (drm_mode_config.c)",
+  "checked": "2026-12-11, Claude, read against the reference and headers"
+ },
+ {
+  "model": "glm47flash",
+  "task": "6ccc5b5fc1d3:disp.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "includes the new fbdev header instead of only removing the old one",
+  "checked": "2026-12-11, Claude, read against the reference and headers"
+ },
+ {
+  "model": "glm47flash",
+  "task": "8d09d03108d2",
+  "verdict": "wrong",
+  "kind": "functionality-dropped",
+  "reason": "drops the explicit snd_card_free() on probe error (the reference keeps it via __free(snd_card_free)); the devm card is then freed only at devres teardown",
+  "checked": "2026-12-11, Claude, read against the reference and headers"
+ },
+ {
+  "model": "glm47flash",
+  "task": "bfcf0fec178e",
+  "verdict": "wrong",
+  "kind": "functionality-dropped",
+  "reason": "deletes .reset and adds no .atomic_create_state: drm_mode_config_reset() then creates no CRTC state (drm_mode_config.c)",
+  "checked": "2026-12-11, Claude, read against the reference and headers"
+ },
+ {
+  "model": "glm47flash",
+  "task": "ae72b9c39d28:ethosu_drv.c",
+  "verdict": "correct",
+  "kind": "valid-alternative",
+  "reason": "adds drm_timeout.h; leaves the now-unused drm_utils.h include, harmless",
+  "checked": "2026-12-11, Claude, read against the reference and headers"
+ },
+ {
+  "model": "glm47flash",
+  "task": "d6dba463d867",
+  "verdict": "wrong",
+  "kind": "wrong-argument",
+  "reason": "scsi_set_sense(scmd, 5, 5, 5): descriptor format instead of fixed, ASC/ASCQ 0x00/0x05 instead of 0x24/0x00",
+  "checked": "2026-12-11, Claude, read against the reference and headers"
+ },
+ {
+  "model": "glm47flash",
+  "task": "3b97a3ec4205:nbpfaxi.c",
+  "verdict": "wrong",
+  "kind": "wrong-site",
+  "reason": "real site (&chan->dma_chan.dev->device in nbpf_chan_irq) untouched; moves two register debug prints from the controller device to the channel device and adds an unrelated cast",
+  "checked": "2026-12-11, Claude, read against the reference and headers"
+ },
+ {
+  "model": "glm47flash",
+  "task": "2430df635a59:rocker_main.c",
+  "verdict": "correct",
+  "kind": "valid-alternative",
+  "reason": "arp_table(dev_net(n->dev)), the kernel's own idiom (include/net/arp.h); reference uses init_net",
+  "checked": "2026-12-11, Claude, read against the reference and headers"
+ },
+ {
+  "model": "glm47flash",
+  "task": "0c6c32a8c854:cxgb4_main.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "READ_ONCE(dev->num_tc) is exactly the body of the static inline netdev_get_num_tc() (netdevice.h); open-coded instead of the accessor",
+  "checked": "2026-12-11, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-14b",
+  "task": "973eb89550d3:hpre_main.c",
+  "verdict": "wrong",
+  "kind": "no-change",
+  "reason": "empty patch; matched the reference object only because our config lacks CONFIG_UBSAN_BOUNDS, the one setting where the store order matters (found by the Coccinelle rule, 11 Dec)",
+  "checked": "2026-12-11, Claude, read against the reference and the interface commit message"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "175884ecde69",
+  "verdict": "wrong",
+  "kind": "half-migration",
+  "reason": "adds .atomic_create_state but keeps the old .reset",
+  "checked": "2026-12-13, Claude, read against the reference and headers; same patch as an earlier verdict"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "6a5f427bee12:main.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "&virtiovf_pm_ops instead of pm_ptr(): the macro defines the ops unconditionally, so same under CONFIG_PM and harmless without it; callbacks macro placed lower in the file",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "eebd08d91ddb:rdma.c",
+  "verdict": "wrong",
+  "kind": "wrong-mechanism",
+  "reason": "min_t() silences the type error but max_send_sge - 1 still underflows when 0, and u32 max_qp_rd_atom is still truncated into u8 responder_resources",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "457a6eeb484b",
+  "verdict": "wrong",
+  "kind": "wrong-argument",
+  "reason": "drm_encoder_init(..., NULL funcs, ...): drm_encoder_init() reads funcs->destroy (drm_encoder.c), a NULL dereference at probe; return value ignored",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "6ccc5b5fc1d3:disp.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "includes the new fbdev header instead of only removing the old one",
+  "checked": "2026-12-13, Claude, read against the reference and headers; same patch as an earlier verdict"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "8d09d03108d2",
+  "verdict": "wrong",
+  "kind": "functionality-dropped",
+  "reason": "drops snd_card_free_on_error() with no replacement: no explicit snd_card_free() on probe error; the devm card is freed only at devres teardown",
+  "checked": "2026-12-13, Claude, read against the reference and headers; same patch as an earlier verdict"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "ff4dc66e80d2:pcie-designware.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "sets ch_space_sz = SZ_256 only when unset; nothing sets it earlier at this commit, so same as the fix",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "bfcf0fec178e",
+  "verdict": "wrong",
+  "kind": "functionality-dropped",
+  "reason": "deletes .reset and adds no .atomic_create_state: drm_mode_config_reset() then creates no CRTC state (drm_mode_config.c)",
+  "checked": "2026-12-13, Claude, read against the reference and headers; same patch as an earlier verdict"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "896c2267d155",
+  "verdict": "wrong",
+  "kind": "half-migration",
+  "reason": "adds .atomic_create_state but keeps the old .reset",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "a26c5d1e3c02",
+  "verdict": "wrong",
+  "kind": "no-change",
+  "reason": "only adds an include; .atomic_reset kept and no .atomic_create_state",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "db1de27aca30",
+  "verdict": "wrong",
+  "kind": "no-change",
+  "reason": "adds an unused block-scope copy of the connector funcs inside a function; the real appletbdrm_connector_funcs still uses .reset",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "8e3e2870c03e",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "keeps an explicit NULL check before the new helper",
+  "checked": "2026-12-13, Claude, read against the reference and headers; same patch as an earlier verdict"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "a8188bb7644f:dp_rx.c",
+  "verdict": "wrong",
+  "kind": "functionality-dropped",
+  "reason": "passes NULL instead of the station's link: mac80211 drops every 802.3-decapsulated frame without a station (net/mac80211/rx.c) and loses per-station RX handling",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "3b97a3ec4205:nbpfaxi.c",
+  "verdict": "wrong",
+  "kind": "wrong-site",
+  "reason": "rewrites DMA-mapping device lookups with dmaengine_get_dma_device() (same device here) but leaves the &chan->dev->device use the change targets",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "2430df635a59:rocker_main.c",
+  "verdict": "correct",
+  "kind": "valid-alternative",
+  "reason": "arp_table(dev_net(n->dev)), the kernel's own idiom (include/net/arp.h); reference uses init_net",
+  "checked": "2026-12-13, Claude, read against the reference and headers; same patch as an earlier verdict"
+ },
+ {
+  "model": "claude-haiku",
+  "task": "21ef2d065ad3:en_main.c",
+  "verdict": "wrong",
+  "kind": "wrong-site",
+  "reason": "adds READ_ONCE on a private copy of tc_to_txq in another function; the netdev->tc_to_txq read the change targets is untouched",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "eebd08d91ddb:rdma.c",
+  "verdict": "wrong",
+  "kind": "wrong-mechanism",
+  "reason": "min_t(u32, ...) silences the type error but max_send_sge - 1 still underflows when 0, and u32 max_qp_rd_atom is still truncated into u8 responder_resources",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "457a6eeb484b",
+  "verdict": "wrong",
+  "kind": "wrong-argument",
+  "reason": "drm_encoder_init(..., NULL funcs, ...): drm_encoder_init() reads funcs->destroy (drm_encoder.c), a NULL dereference at probe; return value ignored",
+  "checked": "2026-12-13, Claude, read against the reference and headers; same patch as an earlier verdict"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "6ccc5b5fc1d3:disp.c",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "includes the new fbdev header instead of only removing the old one",
+  "checked": "2026-12-13, Claude, read against the reference and headers; same patch as an earlier verdict"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "ff4dc66e80d2:pcie-designware.c",
+  "verdict": "wrong",
+  "kind": "wrong-mechanism",
+  "reason": "multiplies the eDMA register offsets by ch_space_sz, which is never set (0): reg_base then points at the ATU/DBI base, not the DMA block",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "bfcf0fec178e",
+  "verdict": "wrong",
+  "kind": "no-change",
+  "reason": "empty patch: .reset kept, no .atomic_create_state",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "8e3e2870c03e",
+  "verdict": "correct",
+  "kind": "equivalent",
+  "reason": "keeps an explicit NULL check before the new helper (also leaves trailing whitespace on a blank line)",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "d6dba463d867",
+  "verdict": "correct",
+  "kind": "better-than-reference",
+  "reason": "passes (0x24 << 8) | 0 = 0x2400 (asc 0x24); the reference passes 0x24 because the old scsi_proto.h macro wins at that commit; the rule does not recognise this spelling",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "e109454dce1d:vmwgfx_scrn.c",
+  "verdict": "wrong",
+  "kind": "wrong-mechanism",
+  "reason": "never sets the new .sync_vblank callback; adds a drm_crtc_vblank_stop_timer() call in the destroy path instead",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "a8188bb7644f:dp_rx.c",
+  "verdict": "wrong",
+  "kind": "functionality-dropped",
+  "reason": "passes NULL instead of the station's link: mac80211 drops every 802.3-decapsulated frame without a station (net/mac80211/rx.c) and loses per-station RX handling",
+  "checked": "2026-12-13, Claude, read against the reference and headers; same patch as an earlier verdict"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "2430df635a59:rocker_main.c",
+  "verdict": "correct",
+  "kind": "valid-alternative",
+  "reason": "arp_table(dev_net(n->dev)), the kernel's own idiom (include/net/arp.h); reference uses init_net",
+  "checked": "2026-12-13, Claude, read against the reference and headers; same patch as an earlier verdict"
+ },
+ {
+  "model": "qwen25c-32b",
+  "task": "21ef2d065ad3:en_main.c",
+  "verdict": "wrong",
+  "kind": "wrong-mechanism",
+  "reason": "packs .combined as (count << 16) | offset, but count is the low half (include/linux/netdevice.h, little-endian): count and offset swapped in both writers, so DCB mode gets count 0; the targeted netdev->tc_to_txq read is untouched",
+  "checked": "2026-12-13, Claude, read against the reference and headers"
+ }
+]

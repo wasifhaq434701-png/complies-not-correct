@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compiles ≠ Correct · checking LLM driver migrations beyond the compiler</title>
+<meta name="description" content="A ladder of checks for LLM-written Linux driver migrations. When the old code still compiles, only about half of compiling patches are right.">
+<meta name="theme-color" content="#0a0e13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+<!-- start fetching the 3D engine and models while the page parses, not after scene.js asks for them -->
+<link rel="modulepreload" href="vendor/three.module.js">
+<link rel="modulepreload" href="vendor/three.core.js">
+<link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="scene.js">
+<link rel="preload" href="assets/models/igloo.glb" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="assets/models/ice.glb" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="assets/models/iceberg.glb" as="fetch" crossorigin="anonymous">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cellipse cx='15' cy='21' rx='11' ry='12' fill='%23121821'/%3E%3Cellipse cx='16' cy='23' rx='6.5' ry='9' fill='%23eef4f8'/%3E%3Ccircle cx='15' cy='8' r='7' fill='%23121821'/%3E%3Cpath d='M21 8.5 L27 10 L21 11.5 Z' fill='%23ffb46b'/%3E%3C/svg%3E">
+</head>
+<body class="loading">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="callouts" aria-hidden="true"><svg id="leaders"></svg></div>
+
+<div id="loader" aria-hidden="true">
+  <div class="mono">////// <span id="load-msg">MOUNTING ROOTFS</span></div>
+  <div class="load-bar"><span id="load-fill"></span></div>
+  <div class="mono load-pct"><span id="load-pct">0</span>%</div>
+</div>
+
+<header id="nav">
+  <nav aria-label="Sections" class="links">
+    <a href="#float">Results</a><a href="#ladder">How we check</a><a href="#checks">Which checks work</a><a href="#boot">Boot test</a><a href="#gallery">Wrong patches</a>
+  </nav>
+  <a class="gh mono" href="https://github.com/wasifhaq434701-png/complies-is-correct" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+
+<main>
+<section id="top" class="hero" data-cam="hero">
+  <div class="hero-tl">
+    <h1 class="wordmark" data-split>Compiles ≠ Correct</h1>
+    <div class="mono hero-meta" data-scramble>// A pilot study · 2026</div>
+    <div class="mono hero-meta" data-reveal>63 Linux driver migrations.<br>4 local models + 1 frontier. 6 checks.</div>
+  </div>
+  <div class="hero-tr mono" data-reveal>
+    <div class="dim">////// The question</div>
+    <p>When a kernel interface changes, agents can patch the drivers that use it. The usual check is “does it compile?”. We built a ladder of stricter checks to see what that check is really worth.</p>
+  </div>
+  <div class="hero-br mono" data-reveal>
+    <div class="dim">////// Thesis</div>
+    <p>When the old code still compiles, only about half of compiling patches are right.</p>
+  </div>
+  <a href="#float" class="hero-bl mono"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 V13 M1 8 L6 13 L11 8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Scroll: to explore</a>
+</section>
+
+<section id="float" data-cam="float" data-hold aria-labelledby="float-h">
+  <div class="stick float-ui">
+    <div class="float-head">
+      <div class="mono label" data-scramble>////// 01 — The finding</div>
+      <h2 id="float-h" data-split>Whether “it compiles” means anything depends on the kind of change.</h2>
+    </div>
+    <div class="float-count mono" aria-hidden="true"><span id="float-n">01</span><span class="of">/03</span></div>
+    <ol class="sr">
+      <li>Build-breaking changes: 97% of compiled patches are correct, 70 of 72. Interval 92–100%.</li>
+      <li>Build-compatible changes: 49% of compiled patches are correct, 32 of 65. Interval 31–66%.</li>
+      <li>35 of 137 compiling patches are wrong, from four local models on 63 tasks. Every wrong verdict was read by hand.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="findings" class="sec" data-cam="findings">
+  <div class="panel">
+    <div class="mono label" data-scramble>////// 01b — Why the split</div>
+    <h2 data-split>Two kinds of interface change</h2>
+    <div class="pair tilt-row" data-reveal>
+      <div class="card tilt">
+        <h3>The old code stops compiling</h3>
+        <p>A helper is renamed or removed. The compiler forces the model onto the right line, and few wrong answers are left.</p>
+        <pre class="code"><span class="del">-  __skb_frag_ref(&amp;sinfo-&gt;frags[i]);</span>
+<span class="add">+  get_netmem(skb_frag_netmem(&amp;sinfo-&gt;frags[i]));</span>
+<span class="cm">   // old name gone: no patch, no build</span></pre>
+      </div>
+      <div class="card tilt warm-edge">
+        <h3>The old code still compiles</h3>
+        <p>A new callback replaces an old one that still works. An empty patch compiles too, so the compiler cannot tell right from wrong.</p>
+        <pre class="code"><span class="del">-  .reset               = drm_atomic_helper_plane_reset,</span>
+<span class="add">+  .atomic_create_state = drm_atomic_helper_plane_create_state,</span>
+<span class="cm">   // either line builds: the compiler can't decide</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ladder" data-cam="ladder" data-hold>
+  <div class="stick">
+    <div class="ladder-ui">
+      <div class="mono label" data-scramble>////// 02 — The ladder</div>
+      <h2 class="ladder-title" data-split>Six checks, stacked like ice blocks.</h2>
+      <p class="sub" data-reveal>Every patch climbs as far as it can. Counts are over 252 attempts: 63 tasks × 4 local models. No model grades anything.</p>
+      <div class="rung-wrap">
+        <ol class="ticks" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><span class="tick-fill" id="tick-fill"></span></ol>
+        <div class="rungs" id="rungs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="explore" class="sec right" data-cam="explore">
+  <div class="panel">
+    <div class="mono label" data-scramble>////// 03 — Explore the climb</div>
+    <h2 data-split>What each check sees</h2>
+    <div class="toggles">
+      <div role="group" aria-label="Model" class="chips" id="models"></div>
+      <div role="group" aria-label="Kind of change" class="chips" id="labels"></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <p class="note" id="note" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="checks" class="sec" data-cam="checks">
+  <div class="panel wide-ish">
+    <div class="mono label" data-scramble>////// 04 — Which checks can tell</div>
+    <h2 data-split>A small Coccinelle rule per change catches 30 of 33 wrong patches.</h2>
+    <p class="sub" data-reveal>Each check compared with the hand check, on compiled patches. Rules were frozen before this comparison. Each rule must flag the old file and stay silent on the developer’s fix, and all 30 do.</p>
+    <div class="scroll-x" data-reveal>
+      <table class="t">
+        <thead><tr><th scope="col">Check</th><th scope="col" class="n">Wrong, caught</th><th scope="col" class="n w">Wrong, passed</th><th scope="col" class="n">Right, passed</th><th scope="col" class="n">Right, rejected</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Compiles <small>(all 137)</small></th><td class="n">0</td><td class="n w b">35</td><td class="n">102</td><td class="n">0</td></tr>
+          <tr><th scope="row">Identifier check <small>(build-compatible, 48, first three models)</small></th><td class="n">16</td><td class="n w b">10</td><td class="n">20</td><td class="n">1</td></tr>
+          <tr class="hl"><th scope="row">Coccinelle rule <small>(build-compatible, 65)</small></th><td class="n b ice">30</td><td class="n w b">3</td><td class="n">30</td><td class="n">2</td></tr>
+          <tr><th scope="row">Same machine code <small>(all 137)</small></th><td class="n">35</td><td class="n">0</td><td class="n">85</td><td class="n">17</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine" data-reveal>One identifier-check row is undecided and left out. “Same machine code” never passes a wrong patch here, but it once matched an <em>empty</em> patch: the fix only reordered two stores, which matters only under <code>CONFIG_UBSAN_BOUNDS</code>. A rule caught it. Claude Haiku 4.5, run as a frontier comparison and kept out of these counts: the rules catch 9 of its 10 wrong build-compatible patches.</p>
+  </div>
+</section>
+
+<section id="boot" class="sec right" data-cam="boot">
+  <div class="panel">
+    <div class="mono label" data-scramble>////// 05 — Boot it</div>
+    <h2 data-split>QEMU + KASAN catches 2 of 7. Only happy-path bugs crash.</h2>
+    <div class="term" data-reveal>
+      <div class="term-bar mono"><i></i><i></i><span>qemu · virtio-gpu · plane patch without .atomic_create_state</span></div>
+<pre class="mono"><span class="w">[    6.874258] Oops: general protection fault, probably for
+               non-canonical address 0xdffffc0000000002 [#1] SMP KASAN</span>
+[    6.875294] KASAN: null-ptr-deref in range [0x10-0x17]
+<span class="r">[    6.876306] RIP: 0010:drm_fb_helper_damage_work+0x3af/0xd30</span>
+[    6.882229] Kernel panic - not syncing: Fatal exception</pre>
+    </div>
+    <p class="sub" data-reveal>Three tasks run on devices QEMU can emulate. Each variant is built as a module into a KASAN kernel, loaded, used and unloaded, twice. The old code and the developer’s fix pass all six controls. <strong class="wt">Caught:</strong> two plane patches that delete <code>.reset</code> and add nothing. <strong>Missed:</strong> two half migrations, and three sound-card patches whose bugs live on the probe-error path a normal boot never takes. Haiku 4.5, the frontier comparison, adds two more wrong patches that boot fine; it is not in the counts.</p>
+    <div class="scroll-x" data-reveal>
+      <table class="t">
+        <thead><tr><th scope="col">Driver</th><th scope="col">Model</th><th scope="col">Hand check</th><th scope="col" class="n">Boots</th></tr></thead>
+        <tbody>
+          <tr><td>virtio-gpu CRTC</td><td>Qwen 7B</td><td>wrong · half migration</td><td class="n">pass 2/2</td></tr>
+          <tr><td>virtio-gpu CRTC</td><td>Qwen 14B</td><td>wrong · half migration</td><td class="n">pass 2/2</td></tr>
+          <tr><td>virtio-gpu plane</td><td>Qwen 7B</td><td>wrong · functionality dropped</td><td class="n w b">crash 2/2</td></tr>
+          <tr><td>virtio-gpu plane</td><td>GLM-4.7-Flash</td><td>wrong · functionality dropped</td><td class="n w b">crash 2/2</td></tr>
+          <tr><td>intel8x0 (AC97)</td><td>Qwen 7B</td><td>wrong · functionality dropped</td><td class="n">pass 2/2</td></tr>
+          <tr><td>intel8x0 (AC97)</td><td>Qwen 14B</td><td>wrong · wrong argument</td><td class="n">pass 2/2</td></tr>
+          <tr><td>intel8x0 (AC97)</td><td>GLM-4.7-Flash</td><td>wrong · functionality dropped</td><td class="n">pass 2/2</td></tr>
+          <tr><td>virtio-gpu CRTC</td><td>Haiku 4.5</td><td>wrong · half migration</td><td class="n">pass 2/2</td></tr>
+          <tr><td>intel8x0 (AC97)</td><td>Haiku 4.5</td><td>wrong · functionality dropped</td><td class="n">pass 2/2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="sec center" data-cam="gallery">
+  <div class="panel wide">
+    <div class="mono label" data-scramble>////// 06 — Compiles, but wrong</div>
+    <h2 data-split>Six of the 35, next to the developer’s fix</h2>
+    <div role="group" aria-label="Examples" class="chips tabs" id="tabs"></div>
+    <div class="ex-head"><div class="ex-subj" id="ex-subj"></div><div class="mono ex-meta" id="ex-meta"></div></div>
+    <p class="ex-why" id="ex-why" aria-live="polite"></p>
+    <div class="diffs">
+      <div class="diff"><div class="mono dh warm-t">MODEL’S PATCH</div><div class="db scroll-x" id="ex-m"></div></div>
+      <div class="diff"><div class="mono dh ice-t">DEVELOPER’S FIX</div><div class="db scroll-x" id="ex-r"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="limits" class="sec" data-cam="limits">
+  <div class="panel wide-ish">
+    <div class="mono label" data-scramble>////// 07 — What didn’t work</div>
+    <h2 data-split>Negative results, kept in</h2>
+    <div class="negs tilt-row">
+      <div class="card tilt"><div class="neg pop">16 / 63</div><p>tasks where GLM-4.7-Flash produced no edit: 9 times it said no change was needed, 7 times greedy decoding looped on <code>#include</code> lines.</p></div>
+      <div class="card tilt"><div class="neg pop">1 bad fix</div><p>One developer fix (mvumi) is wrong at its own commit: a macro still expands to the old value. “Same as the reference” is not proof either.</p></div>
+      <div class="card tilt"><div class="neg pop">3 wrong runs</div><p>of the boot check tested the wrong module, through stale build objects and a parallel install. Hashing every module exposed it.</p></div>
+    </div>
+    <p class="fine" data-reveal>Limits: one reviewer, 63 tasks, four open-weight models run locally with greedy decoding. Claude Haiku 4.5 ran as a frontier comparison through the Claude Code CLI, where temperature and output length cannot be set and thinking is on; it is never pooled with the local models. The hand check was done by Claude, so verdicts on a Claude model carry a conflict of interest. Read the numbers as a pilot.</p>
+  </div>
+</section>
+
+<footer id="repo" class="end" data-cam="end">
+  <div class="end-tl">
+    <div class="mono label" data-scramble>////// 08 — Read it. Run it. Argue with it.</div>
+    <div class="foot-title" data-split>Compiles ≠ Correct</div>
+    <p data-reveal>Code, the 63 tasks, all 30 rules and every verdict with its reason are on <a href="https://github.com/wasifhaq434701-png/complies-is-correct">GitHub</a>. Kernel code shown is from Linux (GPL-2.0).</p>
+  </div>
+  <div class="refs mono" data-reveal>
+    <div class="dim">////// Related work</div>
+    <div>Yang et al. Keeping Up with the Kernel. arXiv 2611.24269, 2026 · preprint</div>
+    <div>Kharlamova et al. LLM-Driven Kernel Evolution. arXiv 2511.18924, 2025 · preprint</div>
+    <div>Task set built following CoEvoBench’s method; it is not CoEvoBench.</div>
+  </div>
+  <button type="button" class="arrow l" id="car-prev" aria-label="Previous link"><span></span></button>
+  <button type="button" class="arrow r" id="car-next" aria-label="Next link"><span></span></button>
+  <nav class="carousel mono" aria-label="Links">
+    <div class="car-track" id="car-track"></div>
+    <div class="car-sub" id="car-sub"></div>
+  </nav>
+</footer>
+</main>
+
+<script type="module" src="scene.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

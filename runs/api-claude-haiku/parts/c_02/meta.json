@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-12T19:14:01",
+ "backend": "openai",
+ "model": "haiku",
+ "revision": null,
+ "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.41",
+ "host": "82aec3cb05ca",
+ "rounds": 3,
+ "max_tokens": 2048,
+ "temperature": 0,
+ "chat_template_kwargs": null,
+ "gpu": null,
+ "tasks": 10
+}
