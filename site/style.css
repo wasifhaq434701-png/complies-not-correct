@@ -329,16 +329,20 @@ body.no-gl #checks .scroll-x,body.no-gl #boot .scroll-x,body.no-gl #limits .negs
 /* underwater: panels never blur, while entering or while scrolling */
 body.water .panel>*{filter:none}
 /* the snow world is white: everything but the wordmark reads in maroon */
-body.snow #nav .links a,body.snow .gh,.hero-meta,.hero-tr p,.hero-br p,.hero-tr .dim,.hero-br .dim,.hero-bl,body.snow .cn,body.snow .co{
-  color:#6b1020;font-weight:700;text-shadow:0 0 1px #fff,0 0 4px rgba(255,255,255,.85)}
+/* the snow and pedestal worlds are white: text there is bold black (the hero wordmark stays white) */
+body.snow #nav .links a,body.snow .gh,.hero-meta,.hero-tr p,.hero-br p,.hero-tr .dim,.hero-br .dim,.hero-bl,body.snow .co,
+.end .label,.end-tl p,.refs,.refs .dim,.foot-title,.arrow,.car-item.on,.car-sub,body.pale #nav .links a,body.pale .gh{
+  color:#050608;font-weight:800;text-shadow:0 0 1px #fff,0 0 5px rgba(255,255,255,.8)}
+.car-item{font-weight:800}
+.end-tl p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+body.pale .co:not(.hud){color:#050608;font-weight:800}
 .hero-meta,.hero-tr p,.hero-br p{font-size:15.5px}
-.cn{opacity:0} body.snow .cn{padding:4px 7px;border-radius:6px;background:rgba(255,255,255,.86);text-shadow:none} body.snow .cn b{font-size:18px} body.snow .cn span{font-size:11.5px;font-weight:700}
-body.snow .gh{border-color:rgba(107,16,32,.55)}
+.cn{opacity:0} body.snow .cn b{font-size:18px} body.snow .cn span{font-size:11.5px}
+body.snow .gh,body.pale .gh{border-color:rgba(5,6,8,.6)}
 /* GitHub button in the menu */
 .gh{margin-left:8px;padding:9px 14px;border:1px solid rgba(220,240,255,.55);border-radius:999px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#dcefff;transition:color .5s,border-color .5s,background .3s}
 .gh:hover{background:rgba(255,255,255,.14)}
 body.pale .gh{color:#16202b;border-color:rgba(22,32,43,.5);text-shadow:none}
-body.snow #leaders path,body.snow #leaders polyline{stroke:#6b1020}
 /* phones: the hero's corner texts stack instead of overlapping */
 @media (max-width:760px){
   .hero-tl{top:80px}
